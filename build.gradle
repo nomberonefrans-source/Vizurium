@@ -27,3 +27,29 @@ processResources {
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }
 }
+
+// Run the graphical regression separately from the headless unit tests.
+if (providers.gradleProperty('clientTest').isPresent()) {
+    fabricApi.configureTests {
+        createSourceSet = true
+        enableGameTests = false
+        enableClientGameTests = true
+        modId = 'vizurium_test'
+    }
+    loom.runs.clientGameTest {
+        runDir 'build/client-test'
+        programArgs '--graphicsBackend', 'opengl', '--width', '640', '--height', '360'
+    }
+    tasks.named('runClientGameTest') {
+        doFirst {
+            def directory = file('build/client-test')
+            copy {
+                from 'src/gametest/shaderpack'
+                into new File(directory, 'shaderpacks/VizuriumTest')
+            }
+            def config = new File(directory, 'config/iris.properties')
+            config.parentFile.mkdirs()
+            config.text = 'shaderPack=VizuriumTest\nenableShaders=true\n'
+        }
+    }
+}
