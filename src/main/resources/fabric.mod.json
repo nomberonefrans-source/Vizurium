@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "vizurium",
+  "version": "${version}",
+  "name": "Vizurium",
+  "description": "Reuses unchanged render-target mipmaps across Iris composite passes.",
+  "environment": "client",
+  "contact": {
+    "sources": "https://github.com/nomberonefrans-source/Vizurium",
+    "issues": "https://github.com/nomberonefrans-source/Vizurium/issues"
+  },
+  "mixins": ["vizurium.mixins.json"],
+  "depends": {
+    "minecraft": "=26.3",
+    "java": ">=25",
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "=0.167.0+26.3",
+    "iris": "=1.11.7+mc26.3"
+  }
+}

@@ -1,0 +1,29 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.4'
+}
+
+group = 'io.github.nomberonefrans'
+version = '0.1.0+mc26.3'
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.3'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.167.0+26.3'
+    implementation 'maven.modrinth:iris:vTN4NRGW'
+    runtimeOnly 'maven.modrinth:sodium:bAZQdGpg'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}

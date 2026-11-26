@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.nomberonefrans.vizurium.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["CompositePassMixin", "CompositeRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
