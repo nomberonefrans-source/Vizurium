@@ -1,0 +1,25 @@
+name: Attach Vizurium raster benchmark beta
+on:
+  push:
+    branches: [release/v0.3.0-beta.1-mc26.3]
+    paths: ['dist/**', '.github/workflows/attach-raster-beta.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify and attach draft assets
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          tag=v0.3.0-beta.1-mc26.3
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
+          gh release upload "$tag" ./*.jar ./*.csv ./benchmark-source.zip ./SHA256SUMS
