@@ -15,6 +15,11 @@ import java.util.Arrays;
 public final class MipmapPixelTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
+        String reports = System.getProperty("vizurium.benchmarkReports");
+        if (reports != null) {
+            RasterFrameBenchmark.run(context, java.nio.file.Path.of(reports));
+            return;
+        }
         try (var world = context.worldBuilder().setUseConsistentSettings(true).create()) {
             var reference = capture(context, true, "reference");
             var optimized = capture(context, false, "optimized");
@@ -26,6 +31,7 @@ public final class MipmapPixelTest implements FabricClientGameTest {
                 throw new AssertionError("Iris composite output differs from the reference frame");
             }
             context.runOnClient(client -> {
+                RasterResourceTest.run();
                 var converter = new ColorSpaceFragmentConverter(64, 64, ColorSpace.SRGB);
                 converter.rebuildProgram(64, 64, ColorSpace.DISPLAY_P3);
                 converter.rebuildProgram(64, 64, ColorSpace.SRGB);

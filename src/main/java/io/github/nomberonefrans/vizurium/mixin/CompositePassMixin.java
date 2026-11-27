@@ -3,12 +3,11 @@ package io.github.nomberonefrans.vizurium.mixin;
 import com.google.common.collect.ImmutableSet;
 import io.github.nomberonefrans.vizurium.MipmapPlan;
 import io.github.nomberonefrans.vizurium.PlannedPass;
+import io.github.nomberonefrans.vizurium.RasterResources;
+import io.github.nomberonefrans.vizurium.RasterProgram;
 import net.irisshaders.iris.gl.program.ComputeProgram;
 import net.irisshaders.iris.gl.program.Program;
 import net.irisshaders.iris.targets.RenderTargets;
-import org.lwjgl.opengl.GL20C;
-import org.lwjgl.opengl.GL31C;
-import org.lwjgl.opengl.GL42C;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -45,27 +44,20 @@ abstract class CompositePassMixin implements PlannedPass {
         if (skipped > 0) vizurium$required = required.build();
 
         for (int index : drawBuffers) plan.framebufferWrite(index, stageReadsFromAlt.contains(index));
-        if (plan.hasKnownMipmaps() && vizurium$usesImages(program)) plan.forgetAll();
+        if (plan.hasKnownMipmaps() && RasterResources.hasImages(program)) plan.forgetAll();
         return skipped;
     }
 
-    @Unique
-    private static boolean vizurium$usesImages(Program shader) {
-        if (shader.getActiveImages() > 0) return true;
-        // Also catch layout(binding=...) images with names outside the Iris convention.
-        int id = shader.getProgramId();
-        int count = GL20C.glGetProgrami(id, GL20C.GL_ACTIVE_UNIFORMS);
-        if (count == 0) return false;
-        int[] indices = new int[count];
-        int[] types = new int[count];
-        for (int i = 0; i < count; i++) indices[i] = i;
-        GL31C.glGetActiveUniformsiv(id, indices, GL31C.GL_UNIFORM_TYPE, types);
-        for (int type : types) {
-            if (type >= GL42C.GL_IMAGE_1D && type <= GL42C.GL_UNSIGNED_INT_IMAGE_2D_MULTISAMPLE_ARRAY) {
-                return true;
-            }
-        }
-        return false;
+    @Override
+    public boolean vizurium$plainDraw() {
+        if (program == null || !((RasterProgram) (Object) program).vizurium$isPlainRaster()) return false;
+        for (ComputeProgram compute : computes) if (compute != null) return false;
+        return true;
+    }
+
+    @Override
+    public void vizurium$omitBarrier() {
+        ((RasterProgram) (Object) program).vizurium$setOmitBarrier(true);
     }
 
     @Override

@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'io.github.nomberonefrans'
-version = '0.2.0+mc26.3'
+version = '0.3.0-beta.1+mc26.3'
 
 repositories {
     exclusiveContent {
@@ -30,7 +30,8 @@ processResources {
 }
 
 // Run the graphical regression separately from the headless unit tests.
-if (providers.gradleProperty('clientTest').isPresent()) {
+def benchmarkPack = providers.gradleProperty('benchmarkPack')
+if (providers.gradleProperty('clientTest').isPresent() || benchmarkPack.isPresent()) {
     fabricApi.configureTests {
         createSourceSet = true
         enableGameTests = false
@@ -38,19 +39,32 @@ if (providers.gradleProperty('clientTest').isPresent()) {
         modId = 'vizurium_test'
     }
     loom.runs.clientGameTest {
-        runDir 'build/client-test'
+        runDir benchmarkPack.isPresent() ? 'build/pack-benchmark' : 'build/client-test'
+        vmArg '-Dvizurium.enableBarrierPlan=true'
+        if (benchmarkPack.isPresent()) {
+            vmArg '-Dvizurium.benchmarkReports=' + file('build/reports/vizurium').absolutePath
+        }
         programArgs '--graphicsBackend', 'opengl', '--width', '3440', '--height', '1440'
     }
     tasks.named('runClientGameTest') {
         doFirst {
-            def directory = file('build/client-test')
-            copy {
-                from 'src/gametest/shaderpack'
-                into new File(directory, 'shaderpacks/VizuriumTest')
-            }
+            def directory = file(benchmarkPack.isPresent() ? 'build/pack-benchmark' : 'build/client-test')
             def config = new File(directory, 'config/iris.properties')
             config.parentFile.mkdirs()
-            config.text = 'shaderPack=VizuriumTest\nenableShaders=true\n'
+            if (benchmarkPack.isPresent()) {
+                def archive = file(benchmarkPack.get())
+                if (!archive.isFile()) throw new GradleException("Shader pack archive not found: " + archive)
+                def packs = new File(directory, 'shaderpacks')
+                copy { from archive; into packs; rename { 'VizuriumBenchmark.zip' } }
+                def preset = new File(archive.path + '.txt')
+                def destination = new File(packs, 'VizuriumBenchmark.zip.txt')
+                if (preset.isFile()) destination.bytes = preset.bytes
+                else java.nio.file.Files.deleteIfExists(destination.toPath())
+                config.text = 'shaderPack=VizuriumBenchmark.zip\nenableShaders=false\n'
+            } else {
+                copy { from 'src/gametest/shaderpack'; into new File(directory, 'shaderpacks/VizuriumTest') }
+                config.text = 'shaderPack=VizuriumTest\nenableShaders=true\n'
+            }
         }
     }
 }
