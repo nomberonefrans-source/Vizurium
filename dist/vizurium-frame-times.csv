@@ -1,0 +1,289 @@
+shader_pack,resolution,renderer,block,sample_in_block,optimization,frame_time_ms
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,1,1,False,240.57415
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,1,2,False,273.795376
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,1,3,False,276.28828
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,2,1,True,240.345965
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,2,2,True,279.406444
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,2,3,True,289.399271
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,3,1,True,301.140716
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,3,2,True,245.273717
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,3,3,True,281.522771
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,4,1,False,280.633415
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,4,2,False,281.407385
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,4,3,False,252.931556
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,5,1,False,285.595018
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,5,2,False,277.653825
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,5,3,False,319.968776
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,6,1,True,290.014335
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,6,2,True,293.55615
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,6,3,True,299.926145
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,7,1,True,317.037016
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,7,2,True,294.106154
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,7,3,True,293.820238
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,8,1,False,280.828693
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,8,2,False,245.615964
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,8,3,False,350.823304
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,9,1,False,299.133149
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,9,2,False,256.29031
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,9,3,False,273.589351
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,10,1,True,281.935581
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,10,2,True,307.798984
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,10,3,True,311.144229
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,11,1,True,287.105024
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,11,2,True,296.375749
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,11,3,True,277.760468
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,12,1,False,240.943594
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,12,2,False,272.956252
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,12,3,False,242.220252
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,13,1,False,277.179664
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,13,2,False,297.751216
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,13,3,False,274.448941
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,14,1,True,243.456712
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,14,2,True,278.243606
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,14,3,True,317.566648
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,15,1,True,282.07761
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,15,2,True,273.979714
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,15,3,True,248.76062
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,16,1,False,272.581428
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,16,2,False,286.507882
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,16,3,False,241.284646
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,17,1,False,274.491986
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,17,2,False,278.216135
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,17,3,False,245.096181
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,18,1,True,302.628342
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,18,2,True,373.80403
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,18,3,True,305.057587
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,19,1,True,277.823812
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,19,2,True,306.782043
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,19,3,True,392.975939
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,20,1,False,247.803173
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,20,2,False,332.688259
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,20,3,False,242.063158
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,21,1,False,300.619021
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,21,2,False,318.181011
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,21,3,False,355.574478
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,22,1,True,306.119235
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,22,2,True,285.932381
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,22,3,True,316.814525
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,23,1,True,281.913782
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,23,2,True,322.292122
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,23,3,True,304.150825
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,24,1,False,286.629503
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,24,2,False,279.087917
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,24,3,False,239.760535
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,25,1,False,374.318827
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,25,2,False,283.863818
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,25,3,False,315.27774
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,26,1,True,330.547172
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,26,2,True,297.96045
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,26,3,True,273.367259
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,27,1,True,289.369499
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,27,2,True,244.746538
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,27,3,True,283.98455
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,28,1,False,282.608359
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,28,2,False,281.845441
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,28,3,False,245.562514
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,29,1,False,277.141939
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,29,2,False,287.744661
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,29,3,False,244.054423
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,30,1,True,279.217259
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,30,2,True,289.846598
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,30,3,True,277.166021
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,31,1,True,248.647939
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,31,2,True,274.690533
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,31,3,True,301.74893
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,32,1,False,290.235602
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,32,2,False,243.941942
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,32,3,False,274.194382
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,33,1,False,382.220958
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,33,2,False,278.587945
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,33,3,False,244.571155
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,34,1,True,281.157374
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,34,2,True,273.932617
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,34,3,True,259.478765
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,35,1,True,279.106226
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,35,2,True,289.437159
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,35,3,True,280.284961
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,36,1,False,291.193624
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,36,2,False,276.704795
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,36,3,False,270.047819
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,37,1,False,276.418019
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,37,2,False,284.479921
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,37,3,False,242.349506
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,38,1,True,282.675274
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,38,2,True,277.921613
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,38,3,True,245.688473
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,39,1,True,273.771865
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,39,2,True,283.860954
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,39,3,True,246.756813
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,40,1,False,345.578008
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,40,2,False,300.930564
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,40,3,False,248.841215
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,41,1,False,344.505675
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,41,2,False,253.396812
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,41,3,False,284.724621
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,42,1,True,302.834093
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,42,2,True,315.118564
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,42,3,True,279.569496
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,43,1,True,280.746033
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,43,2,True,292.102101
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,43,3,True,291.627133
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,44,1,False,248.555626
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,44,2,False,293.082307
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,44,3,False,315.84629
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,45,1,False,290.084464
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,45,2,False,284.155005
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,45,3,False,296.263141
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,46,1,True,298.118194
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,46,2,True,292.082928
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,46,3,True,316.721397
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,47,1,True,287.244355
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,47,2,True,280.799979
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,47,3,True,295.959074
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,48,1,False,312.435915
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,48,2,False,451.220981
+BSL 10.1.8 HIGH + auto exposure,960x540,Mesa llvmpipe,48,3,False,279.658705
+Vizurium test pack,1920x1080,Mesa llvmpipe,1,1,False,68.903051
+Vizurium test pack,1920x1080,Mesa llvmpipe,1,2,False,74.77914
+Vizurium test pack,1920x1080,Mesa llvmpipe,1,3,False,52.3928
+Vizurium test pack,1920x1080,Mesa llvmpipe,2,1,True,69.967722
+Vizurium test pack,1920x1080,Mesa llvmpipe,2,2,True,76.977939
+Vizurium test pack,1920x1080,Mesa llvmpipe,2,3,True,55.809798
+Vizurium test pack,1920x1080,Mesa llvmpipe,3,1,True,76.467045
+Vizurium test pack,1920x1080,Mesa llvmpipe,3,2,True,79.363535
+Vizurium test pack,1920x1080,Mesa llvmpipe,3,3,True,74.122841
+Vizurium test pack,1920x1080,Mesa llvmpipe,4,1,False,62.349887
+Vizurium test pack,1920x1080,Mesa llvmpipe,4,2,False,78.850588
+Vizurium test pack,1920x1080,Mesa llvmpipe,4,3,False,80.165312
+Vizurium test pack,1920x1080,Mesa llvmpipe,5,1,False,84.932237
+Vizurium test pack,1920x1080,Mesa llvmpipe,5,2,False,64.526583
+Vizurium test pack,1920x1080,Mesa llvmpipe,5,3,False,87.715807
+Vizurium test pack,1920x1080,Mesa llvmpipe,6,1,True,79.494326
+Vizurium test pack,1920x1080,Mesa llvmpipe,6,2,True,74.234806
+Vizurium test pack,1920x1080,Mesa llvmpipe,6,3,True,47.837012
+Vizurium test pack,1920x1080,Mesa llvmpipe,7,1,True,87.104076
+Vizurium test pack,1920x1080,Mesa llvmpipe,7,2,True,81.978531
+Vizurium test pack,1920x1080,Mesa llvmpipe,7,3,True,84.550793
+Vizurium test pack,1920x1080,Mesa llvmpipe,8,1,False,84.424383
+Vizurium test pack,1920x1080,Mesa llvmpipe,8,2,False,59.022608
+Vizurium test pack,1920x1080,Mesa llvmpipe,8,3,False,74.785054
+Vizurium test pack,1920x1080,Mesa llvmpipe,9,1,False,72.047983
+Vizurium test pack,1920x1080,Mesa llvmpipe,9,2,False,50.759622
+Vizurium test pack,1920x1080,Mesa llvmpipe,9,3,False,75.6327
+Vizurium test pack,1920x1080,Mesa llvmpipe,10,1,True,91.555626
+Vizurium test pack,1920x1080,Mesa llvmpipe,10,2,True,75.574847
+Vizurium test pack,1920x1080,Mesa llvmpipe,10,3,True,70.017008
+Vizurium test pack,1920x1080,Mesa llvmpipe,11,1,True,92.378805
+Vizurium test pack,1920x1080,Mesa llvmpipe,11,2,True,84.228017
+Vizurium test pack,1920x1080,Mesa llvmpipe,11,3,True,70.637241
+Vizurium test pack,1920x1080,Mesa llvmpipe,12,1,False,51.122362
+Vizurium test pack,1920x1080,Mesa llvmpipe,12,2,False,85.617278
+Vizurium test pack,1920x1080,Mesa llvmpipe,12,3,False,99.203637
+Vizurium test pack,1920x1080,Mesa llvmpipe,13,1,False,81.648605
+Vizurium test pack,1920x1080,Mesa llvmpipe,13,2,False,81.865091
+Vizurium test pack,1920x1080,Mesa llvmpipe,13,3,False,49.052472
+Vizurium test pack,1920x1080,Mesa llvmpipe,14,1,True,78.765194
+Vizurium test pack,1920x1080,Mesa llvmpipe,14,2,True,70.751863
+Vizurium test pack,1920x1080,Mesa llvmpipe,14,3,True,53.72824
+Vizurium test pack,1920x1080,Mesa llvmpipe,15,1,True,66.702287
+Vizurium test pack,1920x1080,Mesa llvmpipe,15,2,True,68.447895
+Vizurium test pack,1920x1080,Mesa llvmpipe,15,3,True,75.206819
+Vizurium test pack,1920x1080,Mesa llvmpipe,16,1,False,73.961424
+Vizurium test pack,1920x1080,Mesa llvmpipe,16,2,False,79.288703
+Vizurium test pack,1920x1080,Mesa llvmpipe,16,3,False,77.527551
+Vizurium test pack,1920x1080,Mesa llvmpipe,17,1,False,48.589605
+Vizurium test pack,1920x1080,Mesa llvmpipe,17,2,False,71.366529
+Vizurium test pack,1920x1080,Mesa llvmpipe,17,3,False,73.702724
+Vizurium test pack,1920x1080,Mesa llvmpipe,18,1,True,47.067286
+Vizurium test pack,1920x1080,Mesa llvmpipe,18,2,True,70.367442
+Vizurium test pack,1920x1080,Mesa llvmpipe,18,3,True,46.807277
+Vizurium test pack,1920x1080,Mesa llvmpipe,19,1,True,81.241966
+Vizurium test pack,1920x1080,Mesa llvmpipe,19,2,True,70.440831
+Vizurium test pack,1920x1080,Mesa llvmpipe,19,3,True,46.013121
+Vizurium test pack,1920x1080,Mesa llvmpipe,20,1,False,85.915395
+Vizurium test pack,1920x1080,Mesa llvmpipe,20,2,False,86.378462
+Vizurium test pack,1920x1080,Mesa llvmpipe,20,3,False,80.790521
+Vizurium test pack,1920x1080,Mesa llvmpipe,21,1,False,53.927374
+Vizurium test pack,1920x1080,Mesa llvmpipe,21,2,False,79.3126
+Vizurium test pack,1920x1080,Mesa llvmpipe,21,3,False,92.66201
+Vizurium test pack,1920x1080,Mesa llvmpipe,22,1,True,80.762388
+Vizurium test pack,1920x1080,Mesa llvmpipe,22,2,True,86.816021
+Vizurium test pack,1920x1080,Mesa llvmpipe,22,3,True,54.932968
+Vizurium test pack,1920x1080,Mesa llvmpipe,23,1,True,72.192599
+Vizurium test pack,1920x1080,Mesa llvmpipe,23,2,True,67.628834
+Vizurium test pack,1920x1080,Mesa llvmpipe,23,3,True,42.89617
+Vizurium test pack,1920x1080,Mesa llvmpipe,24,1,False,69.860258
+Vizurium test pack,1920x1080,Mesa llvmpipe,24,2,False,75.417422
+Vizurium test pack,1920x1080,Mesa llvmpipe,24,3,False,47.386564
+Vizurium test pack,1920x1080,Mesa llvmpipe,25,1,False,67.740086
+Vizurium test pack,1920x1080,Mesa llvmpipe,25,2,False,47.25427
+Vizurium test pack,1920x1080,Mesa llvmpipe,25,3,False,74.232188
+Vizurium test pack,1920x1080,Mesa llvmpipe,26,1,True,68.904569
+Vizurium test pack,1920x1080,Mesa llvmpipe,26,2,True,44.655708
+Vizurium test pack,1920x1080,Mesa llvmpipe,26,3,True,66.005606
+Vizurium test pack,1920x1080,Mesa llvmpipe,27,1,True,44.788088
+Vizurium test pack,1920x1080,Mesa llvmpipe,27,2,True,75.610163
+Vizurium test pack,1920x1080,Mesa llvmpipe,27,3,True,68.252888
+Vizurium test pack,1920x1080,Mesa llvmpipe,28,1,False,47.608903
+Vizurium test pack,1920x1080,Mesa llvmpipe,28,2,False,72.62487
+Vizurium test pack,1920x1080,Mesa llvmpipe,28,3,False,73.36965
+Vizurium test pack,1920x1080,Mesa llvmpipe,29,1,False,49.384066
+Vizurium test pack,1920x1080,Mesa llvmpipe,29,2,False,65.407496
+Vizurium test pack,1920x1080,Mesa llvmpipe,29,3,False,47.614942
+Vizurium test pack,1920x1080,Mesa llvmpipe,30,1,True,76.696047
+Vizurium test pack,1920x1080,Mesa llvmpipe,30,2,True,66.524195
+Vizurium test pack,1920x1080,Mesa llvmpipe,30,3,True,47.913572
+Vizurium test pack,1920x1080,Mesa llvmpipe,31,1,True,69.202758
+Vizurium test pack,1920x1080,Mesa llvmpipe,31,2,True,76.152289
+Vizurium test pack,1920x1080,Mesa llvmpipe,31,3,True,45.212898
+Vizurium test pack,1920x1080,Mesa llvmpipe,32,1,False,78.058478
+Vizurium test pack,1920x1080,Mesa llvmpipe,32,2,False,85.986344
+Vizurium test pack,1920x1080,Mesa llvmpipe,32,3,False,49.308211
+Vizurium test pack,1920x1080,Mesa llvmpipe,33,1,False,80.305919
+Vizurium test pack,1920x1080,Mesa llvmpipe,33,2,False,82.394065
+Vizurium test pack,1920x1080,Mesa llvmpipe,33,3,False,51.533721
+Vizurium test pack,1920x1080,Mesa llvmpipe,34,1,True,67.308137
+Vizurium test pack,1920x1080,Mesa llvmpipe,34,2,True,70.401423
+Vizurium test pack,1920x1080,Mesa llvmpipe,34,3,True,44.614585
+Vizurium test pack,1920x1080,Mesa llvmpipe,35,1,True,83.694627
+Vizurium test pack,1920x1080,Mesa llvmpipe,35,2,True,66.854243
+Vizurium test pack,1920x1080,Mesa llvmpipe,35,3,True,45.304175
+Vizurium test pack,1920x1080,Mesa llvmpipe,36,1,False,75.476071
+Vizurium test pack,1920x1080,Mesa llvmpipe,36,2,False,84.842986
+Vizurium test pack,1920x1080,Mesa llvmpipe,36,3,False,50.781394
+Vizurium test pack,1920x1080,Mesa llvmpipe,37,1,False,71.36619
+Vizurium test pack,1920x1080,Mesa llvmpipe,37,2,False,70.981396
+Vizurium test pack,1920x1080,Mesa llvmpipe,37,3,False,47.434872
+Vizurium test pack,1920x1080,Mesa llvmpipe,38,1,True,74.023514
+Vizurium test pack,1920x1080,Mesa llvmpipe,38,2,True,81.555204
+Vizurium test pack,1920x1080,Mesa llvmpipe,38,3,True,54.464633
+Vizurium test pack,1920x1080,Mesa llvmpipe,39,1,True,71.68879
+Vizurium test pack,1920x1080,Mesa llvmpipe,39,2,True,70.100179
+Vizurium test pack,1920x1080,Mesa llvmpipe,39,3,True,44.374555
+Vizurium test pack,1920x1080,Mesa llvmpipe,40,1,False,91.329165
+Vizurium test pack,1920x1080,Mesa llvmpipe,40,2,False,82.403138
+Vizurium test pack,1920x1080,Mesa llvmpipe,40,3,False,83.672669
+Vizurium test pack,1920x1080,Mesa llvmpipe,41,1,False,54.585905
+Vizurium test pack,1920x1080,Mesa llvmpipe,41,2,False,67.554622
+Vizurium test pack,1920x1080,Mesa llvmpipe,41,3,False,70.471813
+Vizurium test pack,1920x1080,Mesa llvmpipe,42,1,True,51.112357
+Vizurium test pack,1920x1080,Mesa llvmpipe,42,2,True,72.610157
+Vizurium test pack,1920x1080,Mesa llvmpipe,42,3,True,44.6038
+Vizurium test pack,1920x1080,Mesa llvmpipe,43,1,True,82.771237
+Vizurium test pack,1920x1080,Mesa llvmpipe,43,2,True,67.785314
+Vizurium test pack,1920x1080,Mesa llvmpipe,43,3,True,107.541378
+Vizurium test pack,1920x1080,Mesa llvmpipe,44,1,False,79.815102
+Vizurium test pack,1920x1080,Mesa llvmpipe,44,2,False,93.772813
+Vizurium test pack,1920x1080,Mesa llvmpipe,44,3,False,75.148578
+Vizurium test pack,1920x1080,Mesa llvmpipe,45,1,False,92.246665
+Vizurium test pack,1920x1080,Mesa llvmpipe,45,2,False,85.784668
+Vizurium test pack,1920x1080,Mesa llvmpipe,45,3,False,74.120716
+Vizurium test pack,1920x1080,Mesa llvmpipe,46,1,True,82.295035
+Vizurium test pack,1920x1080,Mesa llvmpipe,46,2,True,46.099272
+Vizurium test pack,1920x1080,Mesa llvmpipe,46,3,True,77.622338
+Vizurium test pack,1920x1080,Mesa llvmpipe,47,1,True,77.481178
+Vizurium test pack,1920x1080,Mesa llvmpipe,47,2,True,53.162448
+Vizurium test pack,1920x1080,Mesa llvmpipe,47,3,True,78.455556
+Vizurium test pack,1920x1080,Mesa llvmpipe,48,1,False,72.610778
+Vizurium test pack,1920x1080,Mesa llvmpipe,48,2,False,89.232143
+Vizurium test pack,1920x1080,Mesa llvmpipe,48,3,False,56.806988

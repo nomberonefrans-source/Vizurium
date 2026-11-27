@@ -1,0 +1,29 @@
+name: Attach verified Vizurium 0.1.0 files to its draft
+on:
+  push:
+    branches: [release/v0.1.0-mc26.3]
+    paths: ['dist/**', '.github/workflows/attach-draft.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the tested binary and upload the distribution
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=v0.1.0-mc26.3
+          jar=vizurium-0.1.0-mc26.3.jar
+          echo "9fb18363c9f21e42b1f63c12efceea8313de05fca20e9103255c906ccb8a790b  $jar" | sha256sum -c -
+          sha256sum -c "$jar.sha256"
+          test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true
+          gh release upload "$tag" "$jar" "$jar.sha256" vizurium-frame-times.csv
