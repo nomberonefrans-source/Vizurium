@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'io.github.nomberonefrans'
-version = '0.1.0+mc26.3'
+version = '0.2.0+mc26.3'
 
 repositories {
     exclusiveContent {
@@ -17,6 +17,7 @@ dependencies {
     implementation 'net.fabricmc:fabric-loader:0.20.1'
     implementation 'net.fabricmc.fabric-api:fabric-api:0.167.0+26.3'
     implementation 'maven.modrinth:iris:vTN4NRGW'
+    compileOnly 'io.github.douira:glsl-transformer:3.0.0-pre3'
     runtimeOnly 'maven.modrinth:sodium:bAZQdGpg'
     testImplementation 'junit:junit:4.13.2'
 }
@@ -38,7 +39,7 @@ if (providers.gradleProperty('clientTest').isPresent()) {
     }
     loom.runs.clientGameTest {
         runDir 'build/client-test'
-        programArgs '--graphicsBackend', 'opengl', '--width', '640', '--height', '360'
+        programArgs '--graphicsBackend', 'opengl', '--width', '3440', '--height', '1440'
     }
     tasks.named('runClientGameTest') {
         doFirst {

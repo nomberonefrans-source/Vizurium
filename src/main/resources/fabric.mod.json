@@ -3,7 +3,7 @@
   "id": "vizurium",
   "version": "${version}",
   "name": "Vizurium",
-  "description": "Reuses unchanged render-target mipmaps across Iris composite passes.",
+  "description": "Reduces redundant Iris render-target work and caches processed GLSL and linked OpenGL programs.",
   "environment": "client",
   "contact": {
     "sources": "https://github.com/nomberonefrans-source/Vizurium",

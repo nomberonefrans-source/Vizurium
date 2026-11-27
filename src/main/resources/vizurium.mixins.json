@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "io.github.nomberonefrans.vizurium.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": ["CompositePassMixin", "CompositeRendererMixin"],
+  "client": ["CompositePassMixin", "CompositeRendererMixin", "PipelineUsageMixin", "ShaderSourceCacheMixin", "TransformCacheMixin", "ExposurePackMixin", "ExposureCopyMixin",
+    "ProgramBuilderAccess", "ProgramBinaryMixin", "BinaryHintMixin", "ColorSpaceMixin"],
   "injectors": { "defaultRequire": 1 }
 }
