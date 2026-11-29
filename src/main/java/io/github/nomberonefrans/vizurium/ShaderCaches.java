@@ -14,7 +14,8 @@ public final class ShaderCaches {
     public static final ShaderSourceCache PREPROCESS = new ShaderSourceCache(DIRECTORY.resolve("glsl-v1"), NAMESPACE);
     public static final ShaderDiskCache TRANSFORM = new ShaderDiskCache(DIRECTORY.resolve("transform-v1"), NAMESPACE);
 
-    public static final ShaderDiskCache PROGRAM = new ShaderDiskCache(DIRECTORY.resolve("program-v1"), NAMESPACE);
+    public static final ShaderDiskCache PROGRAM = new ShaderDiskCache(DIRECTORY.resolve("program-v1"), NAMESPACE,
+            ProgramBinaryCache.MAX_ENTRY_BYTES);
 
     private ShaderCaches() {}
 

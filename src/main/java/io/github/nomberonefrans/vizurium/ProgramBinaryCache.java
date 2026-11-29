@@ -18,6 +18,8 @@ import java.util.Arrays;
 import java.util.function.Supplier;
 
 public final class ProgramBinaryCache {
+    static final int MAX_ENTRY_BYTES = 8 * 1024 * 1024;
+
     private ProgramBinaryCache() {}
 
     public static boolean supported() {
@@ -68,7 +70,7 @@ public final class ProgramBinaryCache {
 
     private static byte[] save(int program) {
         int size = GL41C.glGetProgrami(program, GL41C.GL_PROGRAM_BINARY_LENGTH);
-        if (size <= 0 || size > ShaderDiskCache.MAX_BYTES - Integer.BYTES) return null;
+        if (size <= 0 || size > MAX_ENTRY_BYTES - Integer.BYTES) return null;
         var binary = MemoryUtil.memAlloc(size);
         try {
             int[] actual = new int[1], format = new int[1];
