@@ -4,6 +4,6 @@
   "package": "io.github.nomberonefrans.vizurium.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": ["CompositePassMixin", "CompositeRendererMixin", "PipelineUsageMixin", "ShaderSourceCacheMixin", "TransformCacheMixin", "ExposurePackMixin", "ExposureCopyMixin",
-    "ProgramBuilderAccess", "ProgramBinaryMixin", "BinaryHintMixin", "ColorSpaceMixin"],
+    "ProgramBuilderAccess", "ProgramBinaryMixin", "BinaryHintMixin", "BslTaaMixin", "ColorSpaceMixin"],
   "injectors": { "defaultRequire": 1 }
 }
