@@ -45,6 +45,7 @@ if (providers.gradleProperty('clientTest').isPresent() || profilePack.isPresent(
     loom.runs.clientGameTest {
         runDir directory.path
         if (profiling) {
+            if (providers.gradleProperty('profileBslTaa').isPresent()) vmArg '-Dvizurium.profileBslTaa=true'
             vmArg '-Dvizurium.profilePack=' + file(profilePack.get()).name
             vmArg '-Dvizurium.profileReports=' + file('build/reports/vizurium').absolutePath
             vmArg '-Dvizurium.profileFrames=' + providers.gradleProperty('profileFrames').getOrElse('60')

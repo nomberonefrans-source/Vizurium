@@ -27,7 +27,12 @@ final class FrameProfile {
         Path preset = Path.of(pack + ".txt");
         Path reports = Path.of(System.getProperty("vizurium.profileReports"));
         try (var world = context.worldBuilder().setUseConsistentSettings(true).create()) {
-            String packId = quote(System.getProperty("vizurium.profilePack")) + "," + sha256(pack) + ","
+            boolean taa = Boolean.getBoolean("vizurium.profileBslTaa");
+            String archiveHash = sha256(pack);
+            if (taa && !archiveHash.equals(BslTaa.ARCHIVE_SHA256)) {
+                throw new IllegalArgumentException("TAA comparison requires the original BSL 10.1.8 ZIP");
+            }
+            String packId = quote(System.getProperty("vizurium.profilePack")) + "," + archiveHash + ","
                     + (Files.exists(preset) ? sha256(preset) : "default");
             context.waitTicks(5);
             context.runOnClient(mc -> {
@@ -37,12 +42,17 @@ final class FrameProfile {
                 mc.options.enableVsync().set(false);
                 mc.options.framerateLimit().set(Options.UNLIMITED_FRAMERATE_CUTOFF);
                 var rows = new ArrayList<String>();
-                rows.add("pack,archive_sha256,preset_sha256,renderer,gl_version,width,height,warmup,mode,sample,scope,ns");
+                rows.add("pack,archive_sha256,preset_sha256,renderer,gl_version,width,height,warmup,mode,block,sample,scope,ns");
                 boolean firstEnabled = Boolean.getBoolean("vizurium.profileReverse");
-                String oldDisable = System.getProperty("vizurium.disable");
+                String property = taa ? "vizurium.enableBslTaa" : "vizurium.disable";
+                String previousValue = System.getProperty(property);
+                if (taa && Boolean.getBoolean("vizurium.disable")) throw new IllegalStateException("Vizurium disabled");
+                boolean[] order = taa ? new boolean[]{firstEnabled, !firstEnabled, !firstEnabled, firstEnabled}
+                        : new boolean[]{firstEnabled, !firstEnabled};
                 try {
-                    for (boolean enabled : new boolean[]{firstEnabled, !firstEnabled}) {
-                        System.setProperty("vizurium.disable", Boolean.toString(!enabled));
+                    for (int block = 0; block < order.length; block++) {
+                        boolean enabled = order[block];
+                        System.setProperty(property, Boolean.toString(taa ? enabled : !enabled));
                         Iris.getIrisConfig().setShaderPackName("VizuriumBenchmark.zip");
                         Iris.getIrisConfig().setShadersEnabled(true);
                         Iris.getIrisConfig().save();
@@ -59,14 +69,15 @@ final class FrameProfile {
                                 || height != Integer.getInteger("vizurium.profileHeight")) {
                             throw new IllegalStateException("Unexpected framebuffer: " + width + "x" + height);
                         }
+                        String mode = taa ? (enabled ? "bsl-taa" : "original-taa") : (enabled ? "vizurium" : "iris");
                         String prefix = packId + "," + quote(GL33C.glGetString(GL33C.GL_RENDERER)) + ","
                                 + quote(GL33C.glGetString(GL33C.GL_VERSION)) + "," + width + "," + height + ","
-                                + warmup + "," + (enabled ? "vizurium" : "iris") + ",";
+                                + warmup + "," + mode + "," + block + ",";
                         measure(mc, frames, prefix, rows);
                     }
                 } finally {
-                    if (oldDisable == null) System.clearProperty("vizurium.disable");
-                    else System.setProperty("vizurium.disable", oldDisable);
+                    if (previousValue == null) System.clearProperty(property);
+                    else System.setProperty(property, previousValue);
                 }
                 Files.createDirectories(reports);
                 Path output = Files.createTempFile(reports, "frame-profile-", ".csv");
