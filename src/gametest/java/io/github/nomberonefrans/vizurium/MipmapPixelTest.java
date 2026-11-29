@@ -15,6 +15,10 @@ import java.util.Arrays;
 public final class MipmapPixelTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
+        if (System.getProperty("vizurium.profilePack") != null) {
+            FrameProfile.run(context);
+            return;
+        }
         try (var world = context.worldBuilder().setUseConsistentSettings(true).create()) {
             var reference = capture(context, true, "reference");
             var optimized = capture(context, false, "optimized");
