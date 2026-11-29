@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "name": "Vizurium pixel regression",
   "environment": "client",
+  "mixins": ["vizurium.profile.mixins.json"],
   "entrypoints": {
     "fabric-client-gametest": ["io.github.nomberonefrans.vizurium.MipmapPixelTest"]
   }

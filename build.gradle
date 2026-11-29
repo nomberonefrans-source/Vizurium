@@ -30,7 +30,12 @@ processResources {
 }
 
 // Run the graphical regression separately from the headless unit tests.
-if (providers.gradleProperty('clientTest').isPresent()) {
+def profilePack = providers.gradleProperty('profilePack')
+if (providers.gradleProperty('clientTest').isPresent() || profilePack.isPresent()) {
+    def profiling = profilePack.isPresent()
+    def directory = file(profiling ? 'build/frame-profile' : 'build/client-test')
+    def width = profiling ? providers.gradleProperty('profileWidth').getOrElse('2560') : '3440'
+    def height = profiling ? providers.gradleProperty('profileHeight').getOrElse('1440') : '1440'
     fabricApi.configureTests {
         createSourceSet = true
         enableGameTests = false
@@ -38,19 +43,36 @@ if (providers.gradleProperty('clientTest').isPresent()) {
         modId = 'vizurium_test'
     }
     loom.runs.clientGameTest {
-        runDir 'build/client-test'
-        programArgs '--graphicsBackend', 'opengl', '--width', '3440', '--height', '1440'
+        runDir directory.path
+        if (profiling) {
+            vmArg '-Dvizurium.profilePack=' + file(profilePack.get()).name
+            vmArg '-Dvizurium.profileReports=' + file('build/reports/vizurium').absolutePath
+            vmArg '-Dvizurium.profileFrames=' + providers.gradleProperty('profileFrames').getOrElse('60')
+            vmArg '-Dvizurium.profileWarmup=' + providers.gradleProperty('profileWarmup').getOrElse('16')
+            vmArg '-Dvizurium.profileReverse=' + providers.gradleProperty('profileReverse').getOrElse('false')
+            vmArg '-Dvizurium.profileWidth=' + width
+            vmArg '-Dvizurium.profileHeight=' + height
+        }
+        programArgs '--graphicsBackend', 'opengl', '--width', width, '--height', height
     }
     tasks.named('runClientGameTest') {
         doFirst {
-            def directory = file('build/client-test')
-            copy {
-                from 'src/gametest/shaderpack'
-                into new File(directory, 'shaderpacks/VizuriumTest')
-            }
             def config = new File(directory, 'config/iris.properties')
             config.parentFile.mkdirs()
-            config.text = 'shaderPack=VizuriumTest\nenableShaders=true\n'
+            if (profiling) {
+                def pack = file(profilePack.get())
+                if (!pack.isFile()) throw new GradleException("Missing shader pack: " + pack)
+                def packs = new File(directory, 'shaderpacks')
+                copy { from pack; into packs; rename { 'VizuriumBenchmark.zip' } }
+                def preset = new File(pack.path + '.txt')
+                def settings = new File(packs, 'VizuriumBenchmark.zip.txt')
+                if (preset.isFile()) settings.bytes = preset.bytes
+                else java.nio.file.Files.deleteIfExists(settings.toPath())
+                config.text = 'shaderPack=VizuriumBenchmark.zip\nenableShaders=false\n'
+            } else {
+                copy { from 'src/gametest/shaderpack'; into new File(directory, 'shaderpacks/VizuriumTest') }
+                config.text = 'shaderPack=VizuriumTest\nenableShaders=true\n'
+            }
         }
     }
 }
