@@ -36,6 +36,16 @@ final class FrameProfile {
                 }
                 mc.options.enableVsync().set(false);
                 mc.options.framerateLimit().set(Options.UNLIMITED_FRAMERATE_CUTOFF);
+                if (Boolean.getBoolean("vizurium.profileCommand")) {
+                    loadPack();
+                    CommandBenchmarkTest.verify(mc, frames, warmup);
+                    return;
+                }
+                if (Boolean.getBoolean("vizurium.profileHistory") || Boolean.getBoolean("vizurium.profileSwitch")) {
+                    loadPack();
+                    FramePathBenchmark.run(mc, packId, reports, frames, warmup);
+                    return;
+                }
                 var rows = new ArrayList<String>();
                 rows.add("pack,archive_sha256,preset_sha256,renderer,gl_version,width,height,warmup,mode,sample,scope,ns");
                 boolean firstEnabled = Boolean.getBoolean("vizurium.profileReverse");
@@ -43,14 +53,7 @@ final class FrameProfile {
                 try {
                     for (boolean enabled : new boolean[]{firstEnabled, !firstEnabled}) {
                         System.setProperty("vizurium.disable", Boolean.toString(!enabled));
-                        Iris.getIrisConfig().setShaderPackName("VizuriumBenchmark.zip");
-                        Iris.getIrisConfig().setShadersEnabled(true);
-                        Iris.getIrisConfig().save();
-                        Iris.reload();
-                        if (!IrisApi.getInstance().isShaderPackInUse()
-                                || !"VizuriumBenchmark.zip".equals(Iris.getCurrentPackName())) {
-                            throw new IllegalStateException("Iris did not activate the requested pack");
-                        }
+                        loadPack();
                         for (int i = 0; i < warmup; i++) mc.renderFrame(true);
                         var target = mc.gameRenderer.mainRenderTarget();
                         int width = target.width;
@@ -73,8 +76,19 @@ final class FrameProfile {
                 Files.write(output, rows);
                 System.out.println("Vizurium frame profile: " + output);
             });
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new IllegalStateException("Could not profile the shader pack", e);
+        }
+    }
+
+    private static void loadPack() throws IOException {
+        Iris.getIrisConfig().setShaderPackName("VizuriumBenchmark.zip");
+        Iris.getIrisConfig().setShadersEnabled(true);
+        Iris.getIrisConfig().save();
+        Iris.reload();
+        if (!IrisApi.getInstance().isShaderPackInUse()
+                || !"VizuriumBenchmark.zip".equals(Iris.getCurrentPackName())) {
+            throw new IllegalStateException("Iris did not activate the requested pack");
         }
     }
 

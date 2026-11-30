@@ -19,6 +19,14 @@ abstract class CompositeProfileMixin {
     }
 
     @Inject(method = "renderAll", at = @At(value = "INVOKE",
+            target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_drawElements(IIIJ)V"))
+    private void vizurium$beforeDraw(CallbackInfo ci) { FrameQueries.beginDraw(); }
+
+    @Inject(method = "renderAll", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
+            target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_drawElements(IIIJ)V"))
+    private void vizurium$afterDraw(CallbackInfo ci) { FrameQueries.endDraw(); }
+
+    @Inject(method = "renderAll", at = @At(value = "INVOKE",
             target = "Lnet/irisshaders/iris/gl/GLDebug;popGroup()V"))
     private void vizurium$end(CallbackInfo ci) {
         FrameQueries.end();

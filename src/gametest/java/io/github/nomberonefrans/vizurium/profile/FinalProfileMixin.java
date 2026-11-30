@@ -14,6 +14,18 @@ abstract class FinalProfileMixin {
         FrameQueries.begin("final");
     }
 
+    @Inject(method = "renderFinalPass", at = @At(value = "FIELD",
+            target = "Lnet/irisshaders/iris/pipeline/FinalPassRenderer;swapPasses:Lcom/google/common/collect/ImmutableList;"))
+    private void vizurium$historyStart(CallbackInfo ci) {
+        FrameQueries.begin("history");
+    }
+
+    @Inject(method = "renderFinalPass", at = @At(value = "INVOKE",
+            target = "Lnet/irisshaders/iris/gl/program/ProgramUniforms;clearActiveUniforms()V"))
+    private void vizurium$historyEnd(CallbackInfo ci) {
+        FrameQueries.end();
+    }
+
     @Inject(method = "renderFinalPass", at = @At("RETURN"))
     private void vizurium$end(CallbackInfo ci) {
         FrameQueries.end();
