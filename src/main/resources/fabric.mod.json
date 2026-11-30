@@ -9,6 +9,7 @@
     "sources": "https://github.com/nomberonefrans-source/Vizurium",
     "issues": "https://github.com/nomberonefrans-source/Vizurium/issues"
   },
+  "entrypoints": { "client": ["io.github.nomberonefrans.vizurium.LiveBenchmark"] },
   "mixins": ["vizurium.mixins.json"],
   "depends": {
     "minecraft": "=26.3",

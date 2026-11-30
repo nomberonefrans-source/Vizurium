@@ -1,9 +1,13 @@
 package io.github.nomberonefrans.vizurium.mixin;
 
+import com.google.common.collect.ImmutableList;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import io.github.nomberonefrans.vizurium.ExposurePack;
+import io.github.nomberonefrans.vizurium.HistoryTransfers;
+import net.irisshaders.iris.gl.framebuffer.GlFramebuffer;
 import net.irisshaders.iris.pipeline.FinalPassRenderer;
 import net.irisshaders.iris.shaderpack.loading.ProgramArrayId;
 import net.irisshaders.iris.shaderpack.programs.ProgramSet;
@@ -14,13 +18,43 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Slice;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Arrays;
+import java.util.IdentityHashMap;
 
 @Mixin(value = FinalPassRenderer.class, remap = false)
 abstract class ExposureCopyMixin {
     @Shadow @Final private RenderTargets renderTargets;
+    @Shadow @Final private ImmutableList<?> swapPasses;
+    @Unique private IdentityHashMap<GlFramebuffer, HistoryTransfers.Copy> vizurium$transfers;
+    @Unique private HistoryTransfers.Copy vizurium$currentCopy;
+
+    @Inject(method = {"<init>", "recalculateSwapPassSize"}, at = @At("RETURN"))
+    private void vizurium$planTransfers(CallbackInfo ci) {
+        if (!Boolean.getBoolean("vizurium.disable") && Boolean.getBoolean("vizurium.directHistory")) {
+            vizurium$transfers = HistoryTransfers.plan(swapPasses, renderTargets);
+        }
+    }
+
+    @WrapWithCondition(method = "renderFinalPass", slice = @Slice(from = @At(value = "FIELD",
+            target = "Lnet/irisshaders/iris/pipeline/FinalPassRenderer;swapPasses:Lcom/google/common/collect/ImmutableList;")),
+            at = @At(value = "INVOKE", target = "Lnet/irisshaders/iris/gl/framebuffer/GlFramebuffer;bind()V"))
+    private boolean vizurium$bindHistorySource(GlFramebuffer source) {
+        vizurium$currentCopy = vizurium$transfers == null ? null : vizurium$transfers.get(source);
+        return vizurium$currentCopy == null || vizurium$currentCopy.keepBindings();
+    }
+
+    @WrapWithCondition(method = "renderFinalPass", slice = @Slice(from = @At(value = "FIELD",
+            target = "Lnet/irisshaders/iris/pipeline/FinalPassRenderer;swapPasses:Lcom/google/common/collect/ImmutableList;")),
+            at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/backend/opengl/GlStateManager;_bindTexture(I)V", ordinal = 0))
+    private boolean vizurium$bindHistoryDestination(int texture) {
+        return vizurium$currentCopy == null || vizurium$currentCopy.keepBindings();
+    }
+
     @Unique private boolean vizurium$centerHistory;
     @Unique private boolean vizurium$copyCenter;
     @Unique private boolean vizurium$prepareOverwritesSky;
@@ -68,8 +102,15 @@ abstract class ExposureCopyMixin {
         if (vizurium$copyCenter && width > 0 && height > 0) {
             int left = (width - 1) / 2;
             int bottom = (height - 1) / 2;
-            copy.call(target, level, dx + left, dy + bottom, x + left, y + bottom,
-                    width / 2 - left + 1, height / 2 - bottom + 1);
+            dx += left;
+            x += left;
+            dy += bottom;
+            y += bottom;
+            width = width / 2 - left + 1;
+            height = height / 2 - bottom + 1;
+        }
+        if (vizurium$currentCopy != null) {
+            vizurium$currentCopy.transfer(dx, dy, x, y, width, height);
         } else {
             copy.call(target, level, dx, dy, x, y, width, height);
         }

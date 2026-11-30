@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'io.github.nomberonefrans'
-version = '0.2.0+mc26.3'
+version = '0.2.1-framepath.1+mc26.3'
 
 repositories {
     exclusiveContent {
@@ -45,6 +45,17 @@ if (providers.gradleProperty('clientTest').isPresent() || profilePack.isPresent(
     loom.runs.clientGameTest {
         runDir directory.path
         if (profiling) {
+            if (providers.gradleProperty('profileCommand').isPresent()) vmArg '-Dvizurium.profileCommand=true'
+            if (providers.gradleProperty('profileSwitch').isPresent()) {
+                vmArg '-Dvizurium.profileSwitch=true'
+                vmArg '-Dvizurium.profileReplay=' + providers.gradleProperty('profileReplay').getOrElse('true')
+                vmArg '-Dvizurium.directProgramSwitch=true'
+                vmArg '-Dvizurium.disableTargetPruning=true'
+            } else if (providers.gradleProperty('profileHistory').isPresent()) {
+                vmArg '-Dvizurium.profileHistory=true'
+                vmArg '-Dvizurium.directHistory=true'
+                vmArg '-Dvizurium.disableTargetPruning=true'
+            }
             vmArg '-Dvizurium.profilePack=' + file(profilePack.get()).name
             vmArg '-Dvizurium.profileReports=' + file('build/reports/vizurium').absolutePath
             vmArg '-Dvizurium.profileFrames=' + providers.gradleProperty('profileFrames').getOrElse('60')
@@ -53,6 +64,7 @@ if (providers.gradleProperty('clientTest').isPresent() || profilePack.isPresent(
             vmArg '-Dvizurium.profileWidth=' + width
             vmArg '-Dvizurium.profileHeight=' + height
         }
+        if (!profiling) vmArg '-Dvizurium.directProgramSwitch=true'
         programArgs '--graphicsBackend', 'opengl', '--width', width, '--height', height
     }
     tasks.named('runClientGameTest') {

@@ -23,6 +23,11 @@ abstract class CompositePassMixin implements PlannedPass {
     @Unique private ImmutableSet<Integer> vizurium$required;
 
     @Override
+    public boolean vizurium$hasRasterProgram() {
+        return program != null;
+    }
+
+    @Override
     public int vizurium$plan(MipmapPlan plan, RenderTargets targets) {
         // Dispatches precede mip generation, including in compute-only passes.
         for (ComputeProgram compute : computes) {
