@@ -17,6 +17,7 @@ final class CommandBenchmarkTest {
         mc.getConnection().sendCommand("vizurium bench 8");
         mc.getConnection().sendCommand("vizurium bench cancel");
         mc.getConnection().sendCommand("vizurium bench " + frames);
+        mc.gui.setScreen(null);
         for (int i = 0; i < frames + 42; i++) {
             mc.renderFrame(true);
             var paths = reports(dir);
